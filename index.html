@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Универсальный Конвертер PRO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="top-bar">
+            <div class="lang-select-wrapper">
+                <select id="langSelect" title="Сменить язык / Change Language">
+                    <option value="ru">Русский</option>
+                    <option value="en">English</option>
+                    <option value="uk">Українська</option>
+                    <option value="be">Беларуская</option>
+                    <option value="kk">Қазақша</option>
+                    <option value="zh">中文</option>
+                    <option value="es">Español</option>
+                </select>
+            </div>
+            <button id="themeToggle" class="theme-btn" title="Сменить тему">
+                <!-- Иконка солнца (для переключения на светлую) / луны (для темной) будет меняться в JS -->
+                <svg id="themeIcon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            </button>
+        </div>
+
+        <header class="app-header">
+            <h1 id="appTitle">Конвертер</h1>
+            <p id="appDesc">Мгновенный перевод величин</p>
+        </header>
+
+        <!-- Блок живого времени и даты на видном месте -->
+        <div class="live-datetime">
+            <div class="datetime-block">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span id="currentDate">--.--.----</span>
+            </div>
+            <div class="datetime-divider"></div>
+            <div class="datetime-block highlight">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span id="currentTime">--:--:--</span>
+            </div>
+        </div>
+
+        <main class="converter-box">
+            <div class="form-group">
+                <label id="labelCategory" for="category">Категория измерений <span id="currencyStatus" class="status-dot"></span></label>
+                <div class="custom-select-wrapper">
+                    <select id="category">
+                        <option value="data" id="cat_data">Объем данных</option>
+                        <option value="length" id="cat_length">Длина</option>
+                        <option value="weight" id="cat_weight">Масса</option>
+                        <option value="speed" id="cat_speed">Скорость</option>
+                        <option value="time" id="cat_time">Время (Периоды)</option>
+                        <option value="currency" id="cat_currency">Валюты (Онлайн)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="conversion-area">
+                <div class="input-section">
+                    <label id="labelFrom" for="inputValue">Из:</label>
+                    <div class="input-group">
+                        <input type="text" id="inputValue" value="1" autocomplete="off" placeholder="0">
+                        <select id="inputUnit"></select>
+                    </div>
+                </div>
+
+                <div class="swap-container">
+                    <button id="swapBtn" class="swap-btn" title="Поменять местами">
+                        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 3 21 3 21 8"></polyline>
+                            <line x1="4" y1="21" x2="21" y2="3"></line>
+                            <polyline points="21 16 21 21 16 21"></polyline>
+                            <line x1="15" y1="15" x2="21" y2="21"></line>
+                            <line x1="4" y1="4" x2="9" y2="9"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="input-section">
+                    <label id="labelTo" for="outputValue">В:</label>
+                    <div class="input-group">
+                        <input type="text" id="outputValue" readonly placeholder="Результат">
+                        <select id="outputUnit"></select>
+                        <button id="copyBtn" class="copy-btn" title="Копировать результат">
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="errorMessage" class="error-message">Введите корректное числовое значение</div>
+            <div id="toastMessage" class="toast-message">Результат скопирован!</div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
